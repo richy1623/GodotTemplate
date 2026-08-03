@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bhu72u2psmvyr"]
+
+[ext_resource type="Script" uid="uid://dou2iqjpi2i70" path="res://game/GameMenu.cs" id="1_vrsn6"]
+[ext_resource type="Theme" uid="uid://cmdgpilm4mwdq" path="res://theme/MainTheme.tres" id="2_1vd47"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2s0d"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="GameMenu" type="Control" unique_id=1926303919]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_vrsn6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1896209642]
+custom_minimum_size = Vector2(2500, 1080)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -266.0
+offset_top = -91.0
+offset_right = 2234.0
+offset_bottom = 1199.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5882353, 0.5882353, 0.5882353, 0.4392157)
+
+[node name="Backing" type="Panel" parent="." unique_id=1728118903]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 867.0
+offset_top = 416.0
+offset_right = 1146.0
+offset_bottom = 675.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o2s0d")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Backing" unique_id=804487141]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Backing/MarginContainer" unique_id=1416563469]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Return" type="Button" parent="Backing/MarginContainer/VBoxContainer" unique_id=2019928739]
+layout_mode = 2
+theme = ExtResource("2_1vd47")
+text = "Return"
+
+[node name="Settings" type="Button" parent="Backing/MarginContainer/VBoxContainer" unique_id=671735167]
+layout_mode = 2
+theme = ExtResource("2_1vd47")
+text = "Settings"
+
+[node name="Main Menu" type="Button" parent="Backing/MarginContainer/VBoxContainer" unique_id=1359296868]
+layout_mode = 2
+theme = ExtResource("2_1vd47")
+text = "Main Menu"
+
+[connection signal="pressed" from="Backing/MarginContainer/VBoxContainer/Return" to="." method="OnReturnPressed"]
+[connection signal="pressed" from="Backing/MarginContainer/VBoxContainer/Settings" to="." method="OnSettingsPressed"]
+[connection signal="pressed" from="Backing/MarginContainer/VBoxContainer/Main Menu" to="." method="OnMainMenuPressed"]

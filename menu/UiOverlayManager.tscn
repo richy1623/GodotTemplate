@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjokkwx2x5ej3"]
+
+[ext_resource type="Script" uid="uid://elk5qmhpxu78" path="res://menu/UiOverlayManager.cs" id="1_2p2gm"]
+
+[node name="UiOverlayManager" type="CanvasLayer" unique_id=1771124027]
+script = ExtResource("1_2p2gm")
+
+[node name="Control" type="Control" parent="." unique_id=885088342]
+layout_mode = 3
+anchors_preset = 0

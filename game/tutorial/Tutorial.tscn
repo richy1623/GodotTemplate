@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dewm154rsd1o1"]
+
+[ext_resource type="Script" uid="uid://b6nvcrtlm0acr" path="res://game/tutorial/Tutorial.cs" id="1_ftcrx"]
+
+[node name="Tutorial" type="CanvasLayer" unique_id=669491501]
+script = ExtResource("1_ftcrx")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dfnqnfjecqb2x"]
+
+[ext_resource type="Script" uid="uid://c3h7bno6617yf" path="res://menu/SceneTransitionManager.cs" id="1_josky"]
+[ext_resource type="PackedScene" uid="uid://6po6sniic4ud" path="res://vfx/transition/SceneTransitionEffect.tscn" id="1_y062e"]
+
+[node name="SceneTransitionManager" type="CanvasLayer" unique_id=2062033678]
+process_mode = 3
+script = ExtResource("1_josky")
+
+[node name="SceneTransitionEffect" parent="." unique_id=1094532450 instance=ExtResource("1_y062e")]
+visible = false

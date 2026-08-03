@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dcyihbn7h14it"]
+
+[ext_resource type="Script" uid="uid://bc8px2efcks5k" path="res://audio/AudioPlayer.cs" id="1_patc0"]
+
+[node name="AudioPlayer" type="Node" unique_id=2048673157]
+process_mode = 3
+script = ExtResource("1_patc0")
+
+[node name="TitleMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=355854191]
+bus = &"Music"
+
+[node name="GameMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1595348665]
+bus = &"Music"
+
+[node name="DeathMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1782348772]
+bus = &"Music"

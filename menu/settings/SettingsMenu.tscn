@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://0nh53amhwcsh"]
+
+[ext_resource type="Theme" uid="uid://cmdgpilm4mwdq" path="res://theme/MainTheme.tres" id="1_gd1vh"]
+[ext_resource type="Script" uid="uid://d2600eclqw7kh" path="res://menu/settings/SettingsMenu.cs" id="1_ognrr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gd1vh"]
+bg_color = Color(1, 1, 1, 0.14117648)
+
+[node name="SettingsMenu" type="Control" unique_id=320607862]
+z_index = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_gd1vh")
+script = ExtResource("1_ognrr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=998054437]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1110586167]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 190.0
+offset_right = 1390.0
+offset_bottom = 933.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gd1vh")
+metadata/_edit_group_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=371038042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -3.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 80
+
+[node name="SettingsOptions" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=829987819]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MusicOptionLabel" type="Label" parent="Panel/MarginContainer/SettingsOptions" unique_id=1888788867]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="Panel/MarginContainer/SettingsOptions" unique_id=725794276]
+layout_mode = 2
+value = 100.0
+
+[node name="SoundOptionLabel" type="Label" parent="Panel/MarginContainer/SettingsOptions" unique_id=519667262]
+layout_mode = 2
+text = "Sound Effects Volume"
+
+[node name="SoundSlider" type="HSlider" parent="Panel/MarginContainer/SettingsOptions" unique_id=431672050]
+layout_mode = 2
+value = 100.0
+
+[node name="FullscreenCheckBox" type="CheckBox" parent="Panel/MarginContainer/SettingsOptions" unique_id=1078833340]
+layout_mode = 2
+text = "Enable Fullscreen"
+
+[node name="CloseSetttingsButton" type="Button" parent="." unique_id=2083965402]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 29.0
+offset_right = 204.0
+offset_bottom = 118.0
+text = "Back"
+
+[connection signal="value_changed" from="Panel/MarginContainer/SettingsOptions/MusicSlider" to="." method="OnMusicChange"]
+[connection signal="value_changed" from="Panel/MarginContainer/SettingsOptions/SoundSlider" to="." method="OnSoundEffectsChange"]
+[connection signal="toggled" from="Panel/MarginContainer/SettingsOptions/FullscreenCheckBox" to="." method="OnFullscreenToggled"]
+[connection signal="pressed" from="CloseSetttingsButton" to="." method="OnBackButtonPressed"]

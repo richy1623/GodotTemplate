@@ -28,7 +28,7 @@ Run this from Bash before renaming or restructuring the project:
 These nodes are registered as autoloads in `project.godot`:
 
 - `SettingsManager` persists settings and applies volume and fullscreen changes.
-- `AudioPlayer` owns the title, gameplay, and death music players.
+- `AudioPlayer` owns the title, gameplay, and death music players, and plays a default click SFX on `BaseButton` presses (opt out with the `NoDefaultClickSfx` group).
 - `UiOverlayManager` maintains the stack of menus shown while the game is paused.
 - `MenuManager` coordinates common menu actions.
 - `SaveManager` persists save data, including completed tutorial identifiers.

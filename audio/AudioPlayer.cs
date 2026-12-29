@@ -7,6 +7,10 @@ public partial class AudioPlayer : Node
     // This node is an autoload. Other systems use the singleton to switch the
     // shared title, gameplay, and death music players without owning the audio scene.
     public static AudioPlayer Instance { get; private set; }
+    public static readonly StringName NoDefaultClickSfxGroup = new("NoDefaultClickSfx");
+    private static readonly StringName ConnectedButtonSfxMeta = new(
+        "_audio_player_click_sfx_connected"
+    );
 
     private int musicBusIndex;
     private int sfxBusIndex;
@@ -14,6 +18,7 @@ public partial class AudioPlayer : Node
     private AudioStreamPlayer _gameMusicPlayer;
 
     private AudioStreamPlayer _deathMusicPlayer;
+    private AudioStreamPlayer _buttonClickPlayer;
 
     private AudioStreamPlayer _currentMusicPlayer;
     private readonly Dictionary<AudioStreamPlayer, Tween> _musicTweens = [];
@@ -26,9 +31,55 @@ public partial class AudioPlayer : Node
         _titleMusicPlayer = GetNode<AudioStreamPlayer>("TitleMusicPlayer");
         _gameMusicPlayer = GetNode<AudioStreamPlayer>("GameMusicPlayer");
         _deathMusicPlayer = GetNode<AudioStreamPlayer>("DeathMusicPlayer");
+        _buttonClickPlayer = GetNode<AudioStreamPlayer>("ButtonClickPlayer");
 
         SetMusicBusVolume(SettingsManager.Instance.GetMusicVolume());
         SetSfxBusVolume(SettingsManager.Instance.GetSoundEffectVolume());
+
+        GetTree().NodeAdded += OnNodeAdded;
+        ConnectExistingButtons(GetTree().Root);
+    }
+
+    public override void _ExitTree()
+    {
+        GetTree().NodeAdded -= OnNodeAdded;
+    }
+
+    private void ConnectExistingButtons(Node root)
+    {
+        if (root is BaseButton button)
+        {
+            ConnectButtonClickSfx(button);
+        }
+
+        foreach (Node child in root.GetChildren())
+        {
+            ConnectExistingButtons(child);
+        }
+    }
+
+    private void OnNodeAdded(Node node)
+    {
+        if (node is BaseButton button)
+        {
+            ConnectButtonClickSfx(button);
+        }
+    }
+
+    private void ConnectButtonClickSfx(BaseButton button)
+    {
+        if (button.IsInGroup(NoDefaultClickSfxGroup))
+        {
+            return;
+        }
+
+        if (button.HasMeta(ConnectedButtonSfxMeta))
+        {
+            return;
+        }
+
+        button.SetMeta(ConnectedButtonSfxMeta, true);
+        button.Pressed += () => PlayButtonClickSfx();
     }
 
     private void TransitionMusicPlayer(AudioStreamPlayer nextAudioStreamPlayer)
@@ -174,6 +225,16 @@ public partial class AudioPlayer : Node
             return;
         }
         TransitionMusicPlayer(_deathMusicPlayer);
+    }
+
+    /// <summary>Plays the default button click sound effect if a stream is assigned.</summary>
+    public void PlayButtonClickSfx()
+    {
+        if (_buttonClickPlayer.Stream == null)
+        {
+            return;
+        }
+        _buttonClickPlayer.Play();
     }
 
     /// <summary>Pauses the currently selected music player without losing its position.</summary>

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dcyihbn7h14it"]
 
 [ext_resource type="Script" uid="uid://bc8px2efcks5k" path="res://audio/AudioPlayer.cs" id="1_patc0"]
+[ext_resource type="AudioStream" uid="uid://dl5ic5xakpbpq" path="res://audio/sfx/dragon-studio-button-press-382713.mp3" id="2_gmalo"]
 
 [node name="AudioPlayer" type="Node" unique_id=2048673157]
 process_mode = 3
@@ -14,3 +15,8 @@ bus = &"Music"
 
 [node name="DeathMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1782348772]
 bus = &"Music"
+
+[node name="ButtonClickPlayer" type="AudioStreamPlayer" parent="." unique_id=2121762039]
+stream = ExtResource("2_gmalo")
+max_polyphony = 4
+bus = &"Sfx"
